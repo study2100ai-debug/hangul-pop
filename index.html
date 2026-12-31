@@ -20,16 +20,16 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.02em;margin:
 .glow{position:absolute;inset:18% 8% 4%;background:radial-gradient(closest-side,#FFD9E2,#E4F6EE 70%,transparent);border-radius:50%;filter:blur(6px)}
 .bubble{position:relative;display:inline-block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:8px 18px;font-weight:900;z-index:2}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
-.mora-anim{position:relative;width:min(420px,88vw);aspect-ratio:1;margin:6px auto 0;background-repeat:no-repeat;background-size:1200% 100%;animation:moraFrames 3.6s steps(12) infinite}
-@keyframes moraFrames{from{background-position:0 0}to{background-position:109.09% 0}}
+.mora-anim{position:relative;width:min(420px,88vw);aspect-ratio:1;margin:6px auto 0;background-repeat:no-repeat;background-size:1200% 100%;background-position:0 0;will-change:background-position}
+
 .shadow{width:55%;height:22px;margin:-14px auto 0;background:radial-gradient(closest-side,rgba(78,60,54,.28),transparent);border-radius:50%}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:center}.stat b{font-size:30px;display:block}.stat span{color:var(--muted);font-size:13px;font-weight:700}
 section{padding:40px 0}h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em;margin-bottom:8px}.lead{color:#6E574C;margin-bottom:22px}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}.card.big{grid-column:span 2;background:linear-gradient(135deg,#FFE7EE,#FFF6EC)}.card h3{font-size:19px;margin-bottom:6px}.card p{color:#6E574C;font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}.card.big{grid-column:span 2;background:linear-gradient(135deg,#FFE7EE,#FFF6EC)}.card .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#FFE7EE;border:2px solid var(--line);font-size:23px;font-weight:900;color:var(--pinkd);margin-bottom:12px}.bento .card:nth-child(2) .ic{background:#E4F6EE;color:#2E7D5B}.bento .card:nth-child(3) .ic{background:#E3F0FB;color:#2C679E}.bento .card:nth-child(4) .ic{background:#FFF1D6;color:#B07A1E}.bento .card:nth-child(5) .ic{background:#EFE7FB;color:#7A5AA6}.bento .card:nth-child(6) .ic{background:#FFE7EE;color:var(--pinkd)}.card h3{font-size:19px;margin-bottom:6px}.card p{color:#6E574C;font-size:15px}
 .taskbar{background:#2E2A33;border-radius:22px;padding:14px 16px 0;color:#fff;overflow:hidden}.taskbar .label{font-size:13px;opacity:.75;font-weight:700}
-.walk-strip{position:relative;height:110px}.walker{position:absolute;bottom:26px;left:0;width:96px;height:96px;background-repeat:no-repeat;background-size:600% 100%;animation:walkFrames .72s steps(6) infinite,walkMove 14s ease-in-out infinite alternate}
-@keyframes walkFrames{from{background-position:0 0}to{background-position:120% 0}}
-@keyframes walkMove{from{left:2%;transform:scaleX(1)}49%{transform:scaleX(1)}50%{transform:scaleX(-1)}to{left:calc(98% - 96px);transform:scaleX(-1)}}
+.walk-strip{position:relative;height:118px}.walker{position:absolute;bottom:24px;left:0;width:104px;height:104px;background-repeat:no-repeat;background-size:600% 100%;background-position:0 0;will-change:left,transform,background-position}
+
+
 .bar{height:26px;background:#45404E;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px}.dot{width:12px;height:12px;border-radius:4px;background:#6B6578}
 .price{background:var(--card);border:3px solid var(--pink);border-radius:28px;padding:30px;text-align:center;max-width:560px;margin:0 auto}
 .amount{font-size:56px;font-weight:900}.amount small{font-size:16px;color:var(--muted)}
@@ -42,7 +42,7 @@ footer{padding:36px 0 110px;text-align:center;color:var(--muted)}footer a{color:
 .sticky-cta{display:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.bento{grid-template-columns:1fr}.card.big{grid-column:span 1}.stats{grid-template-columns:repeat(2,1fr)}
 .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;text-align:center}}
-@media(prefers-reduced-motion:reduce){.mora-anim,.walker{animation:none}}
+
 </style></head><body>
 <header><div class="wrap nav"><div class="brand">Mora's Hangul Pop<small data-en>Type Hangul on your English keyboard</small><small data-ko>영문 키보드로 한글 타자</small></div><div class="sp"></div>
 <div class="lang"><button id="btnEn" class="on" onclick="setLang('en')">EN</button> <button id="btnKo" onclick="setLang('ko')">한국어</button></div></div></header>
@@ -70,12 +70,12 @@ footer{padding:36px 0 110px;text-align:center;color:var(--muted)}footer a{color:
 <section id="features"><h2 data-en>Learn by typing, not by memorizing</h2><h2 data-ko>외우지 말고, 치면서 배우세요</h2>
 <p class="lead" data-en>One cute key at a time — from your first vowel to travel phrases.</p><p class="lead" data-ko>첫 모음부터 여행 회화까지, 귀여운 키 하나씩.</p>
 <div class="bento">
-<div class="card big"><h3 data-en>Your English keyboard, now Hangul</h3><h3 data-ko>영문 키보드 그대로 한글</h3><p data-en>Two-set Korean layout mapped onto QWERTY, with Shift double consonants, compound vowels and double batchim. The app composes syllables for you — no IME, no settings.</p><p data-ko>두벌식 자판이 영문 키에 그대로 붙습니다. 쌍자음·이중모음·겹받침까지, 음절 조합은 앱이 합니다. 입력기 설치도 설정도 없어요.</p></div>
-<div class="card"><h3 data-en>Native voice, once</h3><h3 data-ko>한국인 발음, 딱 한 번</h3><p data-en>Every new letter, word and sentence is read aloud once by a warm Korean voice. Tap listen to hear it again.</p><p data-ko>새 글자·단어·문장은 따뜻한 한국인 목소리로 한 번만 들려줍니다. 다시 듣기는 버튼으로.</p></div>
-<div class="card"><h3 data-en>Lv0–12 roadmap</h3><h3 data-ko>Lv0–12 로드맵</h3><p data-en>Keyboard map, vowels, batchim, words, sentences, numbers, symbols — 194 guided items.</p><p data-ko>키보드 지도부터 숫자·기호까지, 단계별 194개 항목.</p></div>
-<div class="card"><h3 data-en>750 practice items</h3><h3 data-ko>연습 750개</h3><p data-en>Word cards, short and long texts, and 50 travel-survival phrases for Korea.</p><p data-ko>낱말카드, 짧은글·긴글, 한국 여행 생존 회화 50개.</p></div>
-<div class="card"><h3 data-en>My Hangul TXT</h3><h3 data-ko>나만의 한글 TXT</h3><p data-en>Drop in your own text file — lyrics, names, anything — and practice exactly that.</p><p data-ko>가사든 이름이든, 내 텍스트 파일을 넣으면 그대로 연습합니다.</p></div>
-<div class="card"><h3 data-en>Churu stickers</h3><h3 data-ko>츄르 스티커 도감</h3><p data-en>Study to earn churu treats, draw 40 diary-style Mora stickers, decorate your page.</p><p data-ko>공부해서 츄르를 모으고, 다꾸 스타일 모라 스티커 40종을 모아 꾸며보세요.</p></div>
+<div class="card big"><span class="ic" aria-hidden="true">ㄱ</span><h3 data-en>Your English keyboard, now Hangul</h3><h3 data-ko>영문 키보드 그대로 한글</h3><p data-en>Two-set Korean layout mapped onto QWERTY, with Shift double consonants, compound vowels and double batchim. The app composes syllables for you — no IME, no settings.</p><p data-ko>두벌식 자판이 영문 키에 그대로 붙습니다. 쌍자음·이중모음·겹받침까지, 음절 조합은 앱이 합니다. 입력기 설치도 설정도 없어요.</p></div>
+<div class="card"><span class="ic" aria-hidden="true">ㄴ</span><h3 data-en>Native voice, once</h3><h3 data-ko>한국인 발음, 딱 한 번</h3><p data-en>Every new letter, word and sentence is read aloud once by a warm Korean voice. Tap listen to hear it again.</p><p data-ko>새 글자·단어·문장은 따뜻한 한국인 목소리로 한 번만 들려줍니다. 다시 듣기는 버튼으로.</p></div>
+<div class="card"><span class="ic" aria-hidden="true">ㄷ</span><h3 data-en>Lv0–12 roadmap</h3><h3 data-ko>Lv0–12 로드맵</h3><p data-en>Keyboard map, vowels, batchim, words, sentences, numbers, symbols — 194 guided items.</p><p data-ko>키보드 지도부터 숫자·기호까지, 단계별 194개 항목.</p></div>
+<div class="card"><span class="ic" aria-hidden="true">ㄹ</span><h3 data-en>750 practice items</h3><h3 data-ko>연습 750개</h3><p data-en>Word cards, short and long texts, and 50 travel-survival phrases for Korea.</p><p data-ko>낱말카드, 짧은글·긴글, 한국 여행 생존 회화 50개.</p></div>
+<div class="card"><span class="ic" aria-hidden="true">ㅁ</span><h3 data-en>My Hangul TXT</h3><h3 data-ko>나만의 한글 TXT</h3><p data-en>Drop in your own text file — lyrics, names, anything — and practice exactly that.</p><p data-ko>가사든 이름이든, 내 텍스트 파일을 넣으면 그대로 연습합니다.</p></div>
+<div class="card"><span class="ic" aria-hidden="true">ㅂ</span><h3 data-en>Churu stickers</h3><h3 data-ko>츄르 스티커 도감</h3><p data-en>Study to earn churu treats, draw 40 diary-style Mora stickers, decorate your page.</p><p data-ko>공부해서 츄르를 모으고, 다꾸 스타일 모라 스티커 40종을 모아 꾸며보세요.</p></div>
 </div></section>
 <section><h2 data-en>Mora lives on your taskbar</h2><h2 data-ko>모라는 작업표시줄에 살아요</h2>
 <p class="lead" data-en>Run the file and Mora walks along your Windows taskbar or Mac Dock. Click her for a one-minute lesson. No installer.</p>
@@ -113,4 +113,38 @@ footer{padding:36px 0 110px;text-align:center;color:var(--muted)}footer a{color:
 <script>
 function setLang(l){document.documentElement.classList.toggle('ko',l==='ko');document.documentElement.lang=l==='ko'?'ko':'en';document.getElementById('btnEn').classList.toggle('on',l!=='ko');document.getElementById('btnKo').classList.toggle('on',l==='ko');try{localStorage.setItem('hangulPop.lang',l)}catch(e){}}
 try{var saved=localStorage.getItem('hangulPop.lang');if(saved)setLang(saved)}catch(e){}
-</script></body></html>
+</script>
+<script>
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hero: 12-frame sprite (3840x320, frame=320px). Percent positions: i/(12-1)*100.
+  var hero=document.querySelector('.mora-anim');
+  if(hero&&!reduced){
+    var hf=0;
+    setInterval(function(){hf=(hf+1)%12;hero.style.backgroundPosition=(hf*100/11)+'% 0';},300);
+  }
+  // Walker: 6-frame sprite (1536x256, frame=256px). Frame advances by
+  // distance travelled (8px per frame, 48px per full leg cycle) so the
+  // legs move in sync with the body instead of sliding as a static icon.
+  var strip=document.querySelector('.walk-strip');
+  var walker=document.querySelector('.walker');
+  if(!strip||!walker||reduced)return;
+  var x=0,dir=1,dist=0,frame=-1,last=null,SPEED=52,FRAME_PX=8;
+  function tick(ts){
+    if(last===null)last=ts;
+    var dt=Math.min(50,ts-last)/1000;last=ts;
+    var max=Math.max(0,strip.clientWidth-walker.offsetWidth);
+    var step=SPEED*dt;
+    x+=dir*step;dist+=step;
+    if(x>=max){x=max;dir=-1;}
+    if(x<=0){x=0;dir=1;}
+    var f=Math.floor(dist/FRAME_PX)%6;
+    if(f!==frame){frame=f;walker.style.backgroundPosition=(f*20)+'% 0';}
+    walker.style.left=x+'px';
+    walker.style.transform='scaleX('+dir+')';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body></html>
