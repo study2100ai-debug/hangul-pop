@@ -1,10 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mora's Hangul Pop — Tap English keys, pop out Hangul</title>
 <meta name="description" content="No Korean keyboard. No boring drills. Mora the cat teaches you Hangul typing on your English QWERTY keyboard, on Windows taskbar and Mac Dock.">
+<script>
+/* Language init in <head>: set <html> class before first paint so only one
+   language is ever visible (no flash of all four). */
+function normalizeLang(l){l=String(l||'').toLowerCase();if(l.indexOf('ko')===0)return'ko';if(l.indexOf('ja')===0)return'ja';if(l==='zh'||l.indexOf('zh-tw')===0||l.indexOf('zh-hk')===0||l.indexOf('zh-mo')===0)return'zh-TW';if(l.indexOf('en')===0)return'en';return null}
+function setLang(l,save){var n=normalizeLang(l)||'en';var c=n==='zh-TW'?'zh':n;document.documentElement.className=c==='en'?'':c;document.documentElement.lang=n;['En','Ko','Ja','Zh'].forEach(function(k){var b=document.getElementById('btn'+k);if(b){var on=k.toLowerCase()===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}});if(save!==false){try{localStorage.setItem('hangulPop.lang',n)}catch(e){}}return n}
+(function(){var initial=null;try{initial=normalizeLang(localStorage.getItem('hangulPop.lang'))||normalizeLang(localStorage.getItem('hangulPop.siteLang'));if(initial)localStorage.setItem('hangulPop.lang',initial)}catch(e){}if(!initial)initial=normalizeLang(navigator.language)||'en';setLang(initial,false);document.addEventListener('DOMContentLoaded',function(){setLang(document.documentElement.lang,false)})})();
+</script>
 <style>
 :root{--cream:#FDF3E8;--ink:#4E3C36;--muted:#8A7468;--pink:#F7A8B8;--pinkd:#E96A8A;--mint:#9ADBC5;--sky:#A8D8F0;--card:#FFFDF9;--line:#F0DEC9}
 *{box-sizing:border-box;margin:0}body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;background:var(--cream);background-image:radial-gradient(#F3DFC8 1.5px,transparent 1.6px);background-size:26px 26px;color:var(--ink);line-height:1.55}
-[data-ko],[data-ja],[data-zh]{display:none}html.ko [data-ko],html.ja [data-ja],html.zh [data-zh]{display:revert}html.ko [data-en],html.ja [data-en],html.zh [data-en]{display:none}
+/* i18n: hide non-selected only; !important beats component display rules */
+html:not(.ko):not(.ja):not(.zh) [data-ko],html:not(.ko):not(.ja):not(.zh) [data-ja],html:not(.ko):not(.ja):not(.zh) [data-zh],html.ko [data-en],html.ko [data-ja],html.ko [data-zh],html.ja [data-en],html.ja [data-ko],html.ja [data-zh],html.zh [data-en],html.zh [data-ko],html.zh [data-ja]{display:none!important}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:rgba(253,243,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:12px;padding:12px 0}.brand{font-weight:900;font-size:20px}.brand small{display:block;font-weight:600;color:var(--muted);font-size:12px}
@@ -110,10 +118,6 @@ footer{padding:36px 0 110px;text-align:center;color:var(--muted)}footer a{color:
 </div>
 <footer><p><a href="privacy.html" data-en>Privacy Policy</a><a href="privacy.html" data-ko>개인정보 처리방침</a><a href="privacy.html" data-ja>プライバシーポリシー</a><a href="privacy.html" data-zh>隱私權政策</a> · Mora's Hangul Pop</p></footer>
 <a class="btn sticky-cta" href="#price" data-en>Start free — Lv0–1</a><a class="btn sticky-cta" href="#price" data-ko>무료로 시작 — Lv0–1</a><a class="btn sticky-cta" href="#price" data-ja>無料ではじめる — Lv0–1</a><a class="btn sticky-cta" href="#price" data-zh>免費開始 — Lv0–1</a>
-<script>
-function setLang(l){var c=l==='zh-TW'?'zh':l;document.documentElement.className=c==='en'?'':c;document.documentElement.lang=l;['En','Ko','Ja','Zh'].forEach(function(k){var b=document.getElementById('btn'+k);if(b)b.classList.toggle('on',k.toLowerCase()===c)});try{localStorage.setItem('hangulPop.lang',l)}catch(e){}}
-try{var saved=localStorage.getItem('hangulPop.lang');if(saved)setLang(saved);else{var n=(navigator.language||'en').toLowerCase();setLang(n.indexOf('ko')===0?'ko':n.indexOf('ja')===0?'ja':(n.indexOf('zh-tw')===0||n.indexOf('zh-hk')===0||n.indexOf('zh-mo')===0)?'zh-TW':'en')}}catch(e){}
-</script>
 <script>
 (function(){
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
