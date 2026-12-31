@@ -173,4 +173,25 @@ var I18N={"k0": {"en": "Tap English keys, pop out Hangul", "ko": "영문 키를 
 window.__applyI18n=function(c){document.querySelectorAll("[data-i18n]").forEach(function(el){var d=I18N[el.getAttribute("data-i18n")];if(d&&d[c]!=null)el.innerHTML=d[c]});};
 setLang(window.__initialLang||"en",false);
 </script>
+<script>
+/* Google login return: Supabase sends #access_token=... here.
+   Save the account for the app and clean the URL. */
+(function(){
+  if(!location.hash.includes('access_token='))return;
+  var params=new URLSearchParams(location.hash.slice(1));
+  var token=params.get('access_token');
+  history.replaceState(null,'',location.pathname+location.search);
+  if(!token)return;
+  fetch('https://mkdqbzesolncbsethioo.supabase.co/auth/v1/user',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rZHFiemVzb2xuY2JzZXRoaW9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2ODQ5NTIsImV4cCI6MjExNDI2MDk1Mn0.cYl6X0QeX3g3k9Oky9oH7ZkA3I8bD6D-OWjJz0aQ',Authorization:'Bearer '+token}})
+  .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+  .then(function(u){
+    var meta=u.user_metadata||{};
+    localStorage.setItem('hangulPop.account',JSON.stringify({name:meta.full_name||meta.name||u.email||'',email:u.email||''}));
+    var d=document.createElement('div');
+    d.textContent='Google 로그인 완료: '+(u.email||'');
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2118;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+    document.body.appendChild(d); setTimeout(function(){d.remove()},5000);
+  }).catch(function(){});
+})();
+</script>
 </body></html>
